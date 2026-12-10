@@ -15,12 +15,12 @@ import dev.krud.shapeshift.ShapeShiftBuilder
 import dev.krud.shapeshift.spring.customizer.ShapeShiftDecoratorCustomizer
 import dev.krud.shapeshift.spring.customizer.ShapeShiftTransformerCustomizer
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean
-import org.springframework.context.annotation.Configuration
 
-@Configuration
+@AutoConfiguration
 @ConditionalOnClass(ShapeShift::class)
 class ShapeShiftAutoConfiguration {
     @Bean

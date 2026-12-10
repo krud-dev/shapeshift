@@ -1,2 +1,0 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  dev.krud.shapeshift.spring.ShapeShiftAutoConfiguration

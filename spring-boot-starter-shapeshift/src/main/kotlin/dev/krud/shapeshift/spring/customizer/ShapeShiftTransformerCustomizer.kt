@@ -26,8 +26,9 @@ class ShapeShiftTransformerCustomizer : ShapeShiftBuilderCustomizer {
     override fun customize(builder: ShapeShiftBuilder) {
         mappingTransformers?.forEach { mappingTransformer ->
             val types = GenericTypeResolver.resolveTypeArguments(mappingTransformer::class.java, MappingTransformer::class.java)
+                ?: error("Cannot resolve the From and To types of transformer ${mappingTransformer::class.java.name}: implement MappingTransformer with concrete type arguments")
             val registration = MappingTransformerRegistration(
-                types!![0] as Class<Any>,
+                types[0] as Class<Any>,
                 types[1] as Class<Any>,
                 mappingTransformer as MappingTransformer<Any, Any>,
                 false

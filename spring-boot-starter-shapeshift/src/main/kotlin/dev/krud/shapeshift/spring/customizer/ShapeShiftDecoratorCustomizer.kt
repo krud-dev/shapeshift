@@ -26,6 +26,7 @@ class ShapeShiftDecoratorCustomizer : ShapeShiftBuilderCustomizer {
     override fun customize(builder: ShapeShiftBuilder) {
         mappingDecorators?.forEach { mappingDecorator ->
             val types = GenericTypeResolver.resolveTypeArguments(mappingDecorator::class.java, MappingDecorator::class.java)
+                ?: error("Cannot resolve the From and To types of decorator ${mappingDecorator::class.java.name}: implement MappingDecorator with concrete type arguments")
             builder.withDecorator(
                 MappingDecoratorRegistration(
                     types[0] as Class<Any>,
